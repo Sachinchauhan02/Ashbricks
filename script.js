@@ -177,7 +177,7 @@ function updateCartUI() {
 
   // Build WhatsApp message
   const msg = buildWhatsAppMessage();
-  document.querySelector('.whatsapp-order').href = `https://wa.me/919876543210?text=${encodeURIComponent(msg)}`;
+  document.querySelector('.whatsapp-order').href = `https://wa.me/918059757377?text=${encodeURIComponent(msg)}`;
 }
 
 function buildWhatsAppMessage() {
