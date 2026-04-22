@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AshBrick Pro — Premium Fly Ash Bricks</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <span class="logo-icon">🧱</span>
+      <span class="logo-text">Gopal<span class="accent">AshBricks</span></span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#compare">Compare</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Eco-Certified Manufacturing</div>
+    <h1 class="hero-title">Build <span class="accent">Stronger.</span><br/>Build <span class="accent">Greener.</span></h1>
+    <p class="hero-sub">Premium quality fly ash bricks — stronger than red bricks, 30% lighter, and built from industrial waste. Trusted by 500+ builders across Uttar Pradesh.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#calculator" class="btn-outline">Estimate Cost →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">10M+</span><span class="stat-label">Bricks Delivered</span></div>
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Builders</span></div>
+      <div class="stat"><span class="stat-num">IS 12894</span><span class="stat-label">Certified</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="brick-stack">
+      <div class="brick b1"></div>
+      <div class="brick b2"></div>
+      <div class="brick b3"></div>
+      <div class="brick b4"></div>
+      <div class="brick b5"></div>
+      <div class="brick b6"></div>
+      <div class="brick b7"></div>
+      <div class="brick b8"></div>
+      <div class="brick-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="why-us">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <h3>Eco-Friendly</h3>
+        <p>Made from fly ash — industrial waste — reducing landfill and carbon emissions by 90% vs red bricks.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💪</div>
+        <h3>High Strength</h3>
+        <p>Compressive strength up to 10 N/mm² — stronger and more uniform than traditional clay bricks.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Cost Effective</h3>
+        <p>Save up to 25% on construction costs. Lighter weight means faster labor and less mortar usage.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Bulk delivery within 48 hours across Uttar Pradesh and nearby states. Free delivery on 5000+ bricks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our <span class="accent">Products</span></h2>
+      <p>Choose from our range of IS-certified fly ash bricks for every construction need</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('standard', this)">Standard Bricks</button>
+      <button class="filter-btn" onclick="filterProducts('hollow', this)">Hollow Bricks</button>
+      <button class="filter-btn" onclick="filterProducts('paver', this)">Paver Blocks</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRICK CALCULATOR ===== -->
+<section class="calculator-section" id="calculator">
+  <div class="container">
+    <div class="section-header">
+      <h2>Brick <span class="accent">Calculator</span></h2>
+      <p>Enter your wall dimensions and get instant quantity & price estimate</p>
+    </div>
+    <div class="calc-wrapper">
+      <div class="calc-form">
+        <div class="calc-row">
+          <div class="form-group">
+            <label>Wall Length (ft)</label>
+            <input type="number" id="wallLength" placeholder="e.g. 20" min="1"/>
+          </div>
+          <div class="form-group">
+            <label>Wall Height (ft)</label>
+            <input type="number" id="wallHeight" placeholder="e.g. 10" min="1"/>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="form-group">
+            <label>Wall Thickness</label>
+            <select id="wallThick">
+              <option value="4">4 inch (Single Brick)</option>
+              <option value="9" selected>9 inch (Double Brick)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Brick Type</label>
+            <select id="brickType">
+              <option value="5.5">Standard (₹5.5/brick)</option>
+              <option value="7">Hollow (₹7/brick)</option>
+              <option value="9">Paver Block (₹9/brick)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Number of Walls</label>
+          <input type="number" id="numWalls" placeholder="e.g. 4" min="1" value="1"/>
+        </div>
+        <button class="btn-primary calc-btn" onclick="calculateBricks()">Calculate Now</button>
+      </div>
+      <div class="calc-result" id="calcResult">
+        <div class="result-placeholder">
+          <div class="result-icon">🧮</div>
+          <p>Enter dimensions and click Calculate to see your estimate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARE TABLE ===== -->
+<section class="compare-section" id="compare">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why <span class="accent">Fly Ash Bricks?</span></h2>
+      <p>See how we stack up against traditional options</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="highlight-col">🧱 Fly Ash Brick</th>
+            <th>Red Clay Brick</th>
+            <th>AAC Block</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Compressive Strength</td><td class="highlight-col">7.5–10 N/mm²</td><td>3.5–7 N/mm²</td><td>3–4 N/mm²</td></tr>
+          <tr><td>Water Absorption</td><td class="highlight-col">6–12%</td><td>15–20%</td><td>10–15%</td></tr>
+          <tr><td>Weight</td><td class="highlight-col">~3 kg</td><td>~3.5 kg</td><td>~4 kg</td></tr>
+          <tr><td>Size Uniformity</td><td class="highlight-col">✅ Excellent</td><td>❌ Poor</td><td>✅ Good</td></tr>
+          <tr><td>Eco Friendly</td><td class="highlight-col">✅ Yes (uses waste)</td><td>❌ No (destroys topsoil)</td><td>⚠️ Moderate</td></tr>
+          <tr><td>Cost per 1000 units</td><td class="highlight-col">₹5,500–6,500</td><td>₹7,000–9,000</td><td>₹9,000–12,000</td></tr>
+          <tr><td>IS Certification</td><td class="highlight-col">✅ IS 12894</td><td>✅ IS 1077</td><td>✅ IS 2185</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="about">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Builders <span class="accent">Say</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Used AshBrick Pro for a 3-storey building in Meerut. Quality is consistent, delivery was on time, and the price is unbeatable."</p>
+        <div class="testi-author"><strong>Rakesh Sharma</strong> — Civil Contractor, Meerut</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ordered 50,000 bricks for a housing project. Got bulk discount and free delivery. The bricks are very uniform and strong."</p>
+        <div class="testi-author"><strong>Sunil Verma</strong> — Builder, Muzaffarnagar</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Eco-friendly and affordable. My clients love knowing we're using green materials. Will definitely order again."</p>
+        <div class="testi-author"><strong>Priya Agarwal</strong> — Architect, Delhi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PINCODE CHECKER ===== -->
+<section class="pincode-section">
+  <div class="container">
+    <div class="pincode-wrapper">
+      <div class="pincode-info">
+        <h2>Check <span class="accent">Delivery</span> Availability</h2>
+        <p>We deliver across UP, Delhi NCR, Uttarakhand & Haryana. Enter your pincode to confirm.</p>
+      </div>
+      <div class="pincode-form">
+        <input type="text" id="pincodeInput" placeholder="Enter 6-digit pincode" maxlength="6"/>
+        <button class="btn-primary" onclick="checkPincode()">Check</button>
+        <div class="pincode-result" id="pincodeResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2>Get In <span class="accent">Touch</span></h2>
+      <p>For bulk orders, quotes, or any queries</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Address</strong><p>Vill- Berli Khurd, Rewari, HARYANA - 123401</p></div></div>
+        <div class="contact-item"><i class="fas fa-phone"></i><div><strong>Phone</strong><p>+91 8059757377</p></div></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><p>info@ashbrickpro.in</p></div></div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i><div><strong>WhatsApp Orders</strong><p><a href="https://wa.me/8059757377?text=Hi, I want to place a bulk order for fly ash bricks" target="_blank" class="whatsapp-link">Chat on WhatsApp →</a></p></div></div>
+      </div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Gopal Sharma" required/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" required/></div>
+        </div>
+        <div class="form-group"><label>Project Type</label>
+          <select>
+            <option>Residential Building</option>
+            <option>Commercial Construction</option>
+            <option>Boundary Wall</option>
+            <option>Road / Pavement</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Quantity Needed (approx.)</label><input type="text" placeholder="e.g. 10,000 bricks"/></div>
+        <div class="form-group"><label>Message</label><textarea rows="3" placeholder="Tell us about your project..."></textarea></div>
+        <button type="submit" class="btn-primary">Send Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">🧱</span><span class="logo-text">AshBrick<span class="accent">Pro</span></span></div>
+        <p>Building a greener India — one brick at a time. IS 12894 certified fly ash bricks for all construction needs.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Products</h4>
+        <a href="#">Standard Bricks</a>
+        <a href="#">Hollow Bricks</a>
+        <a href="#">Paver Blocks</a>
+        <a href="#">Bulk Orders</a>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <a href="tel:+918059757377">+91 80597 57377</a>
+        <a href="mailto:info@ashbrickpro.in">info@ashbrickpro.in</a>
+        <a href="#">Rewari, Haryana</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Gopal Sharma Bricks. All rights reserved. | IS 12894:2002 Certified</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button onclick="toggleCart()" class="close-cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty</p></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total: <strong id="cartTotal">₹0</strong></div>
+    <a href="https://wa.me/918059757377" target="_blank" class="btn-primary whatsapp-order">Order via WhatsApp 📱</a>
+    <button class="btn-outline clear-btn" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
